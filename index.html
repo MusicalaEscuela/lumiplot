@@ -20,7 +20,7 @@
   <div id="liveCoach" hidden>
     <div class="live-coach-grid">
       <div><h3>Probar una luz</h3><p>Pulsa un SCAN o una luz del escenario. Mueve el dimmer y los canales de color. Para una cabeza móvil, prueba Pan y Tilt. Vuelve a pulsar un SCAN para deseleccionarlo.</p></div>
-      <div><h3>Guardar un preset</h3><p>Pulsa PROGRAM, ajusta los faders y pulsa MIDI/ADD. Elige el banco y pulsa SCENE 1–8 para guardar. Sal con PROGRAM y pulsa la misma escena para recuperarla.</p></div>
+      <div><h3>Guardar un preset</h3><p>1) <strong>Mantén</strong> PROGRAM ~3 s hasta que parpadee. 2) Por cada luz: pulsa su SCANNER, mueve sus faders, vuelve a pulsar el SCANNER para soltarla. 3) Pulsa <strong>MIDI/ADD</strong>. 4) Elige el banco con BANK ▲▼. 5) Pulsa <strong>SCENE</strong> → los LEDs parpadean = guardado. 6) Mantén PROGRAM para salir. Ojo: SCENE sin MIDI/ADD antes <em>carga</em> la escena en vez de grabarla. La Guía DMX-384B te da los valores exactos de cada escena.</p></div>
       <div><h3>Repetir un movimiento</h3><p>Graba dos posiciones en escenas distintas. En PROGRAM, elige un CHASE. Para cada paso, selecciona el banco, pulsa la escena y luego MIDI/ADD. Sal con PROGRAM y pulsa AUTO con ese chase seleccionado. Ajusta SPEED y FADE TIME. Con AUTO activo, dos pulsaciones de TAP SYNC marcan el intervalo. Para avanzar a mano con cada golpe, activa MUSIC y pulsa Golpe.</p></div>
       <div><h3>¿Solo 8 escenas? No: 240</h3><p>Los botones SCENE 1–8 son las escenas de <strong>un banco</strong>. La DMX-384B tiene <strong>30 bancos</strong> (BANK ▲▼), es decir 30 × 8 = <strong>240 escenas</strong>. Cuando llenes el banco 1, sube al banco 2 y sigue grabando en SCENE 1–8. Un CHASE puede tomar pasos de cualquier banco, así que un movimiento de 16 o 30 posiciones cabe en un solo chase (hay 6 chases).</p></div>
       <div><h3>Ordenar los bancos</h3><p>Usa un banco por momento: así no se te mezclan. En el montaje Musicala: <strong>Banco 1</strong> momento bajo · <strong>Banco 2</strong> mucha luz · <strong>Bancos 3 y 4</strong> rave (16 posiciones de la móvil) · <strong>Banco 5</strong> looks fijos (entrada, calma, final, apagado) · <strong>Banco 6</strong> respiración · <strong>Banco 7</strong> ola Musicala · <strong>Banco 8</strong> la móvil como protagonista (solista, público, fondo) · <strong>Banco 9</strong> ambientes (Musicala total, atardecer, océano, fuego…) · <strong>Banco 10</strong> ping-pong para practicar tu propio chase. El mapa completo está en la Guía DMX-384B. Anota en papel qué hay en cada banco y pégalo junto a la consola.</p></div>
@@ -136,12 +136,17 @@
         <button id="deskPrint">Imprimir guía</button>
       </div>
       <div id="deskDestination" role="status"></div>
-      <ol>
-        <li>Mantén PROGRAM hasta que se encienda o parpadee su indicador. Asegúrate de que BLACKOUT permita ver la prueba.</li>
-        <li>Selecciona un solo SCAN cada vez y ajusta los faders según la tabla, incluidos los ceros. Si el visor muestra porcentajes, usa TAP SYNC / DISPLAY para consultar valores DMX.</li>
-        <li>Pulsa MIDI/ADD. Con BANK UP/DOWN elige <strong id="deskBankLabel"></strong> y pulsa <strong id="deskSlotLabel"></strong>. Los indicadores parpadean al registrar la memoria. Comprueba antes que esa posición esté disponible en la consola física.</li>
-        <li>Mantén PROGRAM para salir. Si se activa BLACKOUT, desactívalo para comprobar la escena. Vuelve al banco y pulsa la escena para comparar la salida real.</li>
-      </ol>
+      <details class="desk-learn desk-trouble"><summary>🆘 «Pulsé SCENE y no guardó, solo cambió la luz»</summary>
+        <ul>
+          <li><strong>Pulsaste SCENE sin MIDI/ADD justo antes.</strong> SCENE sola <em>carga</em> lo que había en esa memoria (por eso la luz cambió) y borra tu ajuste de los faders. Para grabar, el orden es siempre <strong>MIDI/ADD → BANK → SCENE</strong>, sin tocar nada más entre medio.</li>
+          <li><strong>No estabas en modo programa.</strong> PROGRAM se debe <strong>mantener presionado unos 3 segundos</strong> hasta que su LED quede <strong>parpadeando</strong>. Un toque corto no entra. Si el LED no parpadea, nada se graba.</li>
+          <li><strong>No moviste los faders después de elegir el SCANNER.</strong> La consola aplica el valor cuando mueves el fader. Si ya estaba en su sitio, súbelo y bájalo un poco y déjalo en el valor.</li>
+          <li><strong>Grabaste y luego pulsaste SCENE otra vez.</strong> Eso vuelve a cargar la escena: está bien para comprobar, pero si volviste a mover faders después, debes repetir MIDI/ADD → SCENE.</li>
+          <li><strong>Confirmación:</strong> al grabar bien, los LEDs del panel parpadean rápido unas veces. Si no ves ese parpadeo, no se grabó.</li>
+          <li><strong>BLACKOUT encendido:</strong> la luz no responde aunque muevas faders. Apágalo antes de empezar.</li>
+          <li>Si sigue sin grabar, revisa la sección «Program» del manual de tu unidad: algunas versiones cambian el nombre o el orden de los botones.</li>
+        </ul>
+      </details>
       <div id="deskRecipe"></div>
       <details><summary>Encadenar escenas en un chase</summary>
         <ol>

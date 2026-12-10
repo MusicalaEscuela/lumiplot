@@ -74,8 +74,6 @@ function updateDeskFaders() {
 
 function renderDeskRecipe() {
   const scene = P().scenes.find(s => s.id === $('deskScene').value);
-  $('deskBankLabel').textContent = 'banco ' + $('deskBank').value;
-  $('deskSlotLabel').textContent = 'SCENE ' + $('deskSlot').value;
   const collision = P().scenes.find(s => s !== scene && deskMemory(s) === deskDestination());
   $('deskDestination').textContent = collision ? `Destino anotado en «${collision.name}».`
     : scene?.bank ? 'Destino guardado en el proyecto · ' + scene.bank : '';
@@ -83,15 +81,41 @@ function renderDeskRecipe() {
   $('deskPrint').disabled = !isDeskProject() || !P().fixtures.length || P().fixtures.some(deskIssue);
   $('deskAssign').disabled = !scene || !isDeskProject() || !!collision;
   const enabled = isDeskProject() && P().fixtures.length && !P().fixtures.some(deskIssue);
-  $('deskRecipe').innerHTML = enabled ? P().fixtures.map(fixture => {
+  const bank = $('deskBank').value, slot = $('deskSlot').value;
+  const name = scene ? `«${esc(scene.name)}»` : 'el estado actual';
+  const pct = v => Math.round(v / 255 * 100);
+  const fixtures = [...P().fixtures].sort((a, b) => a.address - b.address);
+  let step = 1;
+  const li = html => `<li><span class="rec-n">${step++}</span><div>${html}</div></li>`;
+  const pre = li('Apaga <strong>BLACKOUT</strong> si está encendido.') +
+    li('<strong>Mantén presionado PROGRAM unos 3 segundos</strong> hasta que su LED <strong>parpadee</strong>. Un toque corto no sirve.');
+  const scans = fixtures.map(fixture => {
     const scan = deskScan(fixture);
     const current = values(fixture, scene?.values ?? P().values);
-    const page = scan <= 12 ? '1–12' : '13–24';
-    const button = (scan - 1) % 12 + 1;
-    return `<details open><summary>${esc(fixture.name)} · SCAN ${scan} · página ${page} · botón ${button} · DMX ${fixture.address}</summary>
-      <div class="desk-values">${fixture.channels.map((name, i) =>
-        `<div><small>Fader ${i + 1} · ${esc(name)}</small><strong>${current[i]}</strong></div>`).join('')}</div></details>`;
-  }).join('') : '<p class="muted">La tabla de faders estará disponible cuando todas las luces tengan una asignación compatible.</p>';
+    const page = scan <= 12 ? 'SCAN 1–12' : 'SCAN 13–24';
+    return li(`<strong>Luz: ${esc(fixture.name)} → botón SCANNER ${scan}</strong> <span class="muted">(página ${page})</span>
+      <ol class="rec-sub">
+        <li>Pulsa <strong>SCANNER ${scan}</strong>. Debe quedar encendido <em>solo</em> ese.</li>
+        <li>Mueve cada fader al valor (aunque ya esté ahí, muévelo un poco y regrésalo):
+          <div class="desk-values">${fixture.channels.map((ch, i) =>
+            `<div><small>Fader ${i + 1} · ${esc(ch)}</small><strong>${current[i]}</strong><small>${pct(current[i])}% · ${(current[i] / 25.5).toFixed(1)}/10</small></div>`).join('')}</div></li>
+        <li>Pulsa otra vez <strong>SCANNER ${scan}</strong> para soltarlo. La luz se queda como la dejaste.</li>
+      </ol>`);
+  }).join('');
+  $('deskRecipe').innerHTML = enabled ? `
+    <h4 class="rec-title">Grabar ${name} en Banco ${bank} · SCENE ${slot}</h4>
+    <ol class="rec-steps">
+      ${pre}
+      ${scans}
+      ${li(`Revisa que todas las luces se vean como en el simulador. <strong>No pulses ningún SCENE todavía</strong> (eso cargaría otra escena y perderías el ajuste).`)}
+      ${li('Pulsa <strong>MIDI/ADD</strong> una vez.')}
+      ${li(`Con <strong>BANK ▲▼</strong> busca el <strong>banco ${bank}</strong> en la pantalla.`)}
+      ${li(`Pulsa <strong>SCENE ${slot}</strong>. Los LEDs parpadean rápido = <strong>guardado</strong> ✔️`)}
+      ${li('¿Otra escena? Repite desde el paso de las luces (sigues en PROGRAM). ¿Terminaste? <strong>Mantén PROGRAM 3 s</strong> para salir.')}
+      ${li(`Comprueba: fuera de PROGRAM, ve al banco ${bank} y pulsa SCENE ${slot}. Debe verse igual.`)}
+    </ol>
+    <p class="muted">Los valores van de 0 a 255; si tu consola muestra 0–10 o %, usa la segunda línea de cada fader.</p>`
+    : '<p class="muted">La tabla de faders estará disponible cuando todas las luces tengan una asignación compatible.</p>';
   renderDeskLearning();
 }
 
