@@ -120,13 +120,14 @@ function makeMusicalaRig() {
   const dipper = ['Dimmer', 'Rojo', 'Verde', 'Azul', 'Blanco', 'Estrobo'];
   rig.fixtures = [
     fixture('Big Dipper Izq', 'Wash', dipper, 1, deskAddress(1), 6, 22, 'Árbol izquierdo', 270),
-    fixture('PAR Izq', 'PAR LED', profiles.par7, 1, deskAddress(2), 6, 78, 'Árbol izquierdo', 270),
+    fixture('PAR Izq', 'PAR LED', profiles.par6, 1, deskAddress(2), 6, 78, 'Árbol izquierdo', 270),
     fixture('Cabeza móvil LM70', 'Moving head', lm70Channels, 1, deskAddress(5), 12, 50, 'Árbol izquierdo', 270),
     fixture('Big Dipper Der', 'Wash', dipper, 1, deskAddress(3), 94, 22, 'Árbol derecho', 90),
-    fixture('PAR Der', 'PAR LED', profiles.par7, 1, deskAddress(4), 94, 78, 'Árbol derecho', 90)
+    fixture('PAR Der', 'PAR LED', profiles.par6, 1, deskAddress(4), 94, 78, 'Árbol derecho', 90)
   ];
   // Orden del arreglo (no de SCAN): 0 BD Izq, 1 PAR Izq, 2 móvil, 3 BD Der, 4 PAR Der.
-  rig.fixtures.forEach(f => { f.model = 'Perfil genérico (verificar manual)'; });
+  rig.fixtures.forEach(f => { f.model = f.type === 'PAR LED' ? 'PAR LED Musicala · 6CH' : 'Perfil genérico (verificar manual)'; });
+  rig.fixtures.filter(f => f.type === 'PAR LED').forEach(f => { f.channelNotes = ['', '', '', '', '0 = luz fija · más alto = destellos más rápidos (verificar)', '0 = usa los colores Rojo/Verde/Azul · más alto = cambia de color solo (verificar)']; });
   Object.assign(rig.fixtures[2], {model: lm70Sheet.model, motion: {panRange: 540, tiltRange: 270},
     channelNotes: lm70Sheet.notes, diagnostics: lm70Sheet.diagnostics});
   const L = [0, 1, 2];

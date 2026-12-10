@@ -64,3 +64,4 @@
 .sheet-diag li.ok{color:#a8f45c}.sheet-diag li.bad{color:#fbbf24}
 .move-form{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;align-items:end}
 .move-form input,.move-form select{width:100%}.move-check{display:flex;gap:6px;align-items:center}
+.sheet-note{width:100%;min-width:220px;padding:3px 6px}

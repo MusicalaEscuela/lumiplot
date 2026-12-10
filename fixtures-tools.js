@@ -41,9 +41,10 @@ function renderSheets() {
     const macro = channelIndex(f, 'macro color');
     return `<details class="sheet"><summary><strong>${esc(f.name)}</strong> · ${esc(f.model || f.type)} · d${String(f.address).padStart(3, '0')} · ${f.channels.length}CH</summary>
       <div class="tablewrap"><table><thead><tr><th>Fader</th><th>Canal DMX</th><th>Función</th><th>Rangos / notas</th><th>Ahora</th></tr></thead><tbody>
-      ${f.channels.map((name, i) => `<tr${i === resetIndex ? ' class="sheet-danger"' : ''}><td>${i + 1}</td><td>${f.address + i}</td><td>${esc(name)}</td><td>${esc(notes[i] || '')}</td><td>${current[i] ?? 0}</td></tr>`).join('')}
+      ${f.channels.map((name, i) => `<tr${i === resetIndex ? ' class="sheet-danger"' : ''}><td>${i + 1}</td><td>${f.address + i}</td><td>${esc(name)}</td><td><input class="sheet-note" data-note="${i}" data-fixture="${esc(f.id)}" maxlength="400" value="${esc(notes[i] || '')}" placeholder="Rangos o qué hace…" aria-label="Notas del canal ${i + 1}"></td><td>${current[i] ?? 0}</td></tr>`).join('')}
       ${f.channels.length < 16 ? `<tr><td>${f.channels.length + 1}–16</td><td>${f.address + f.channels.length}–${f.address + 15}</td><td colspan="3" class="muted">Sin función (reservados para este SCAN)</td></tr>` : ''}
       </tbody></table></div>
+      <p><button type="button" class="primary" data-sheet-edit="${esc(f.id)}">✎ Editar canales, dirección y modo</button> <span class="muted">Si tu luz tiene otro orden de canales, cámbialo aquí: una línea por canal, en el mismo orden que el manual. Las notas de la tabla se guardan solas.</span></p>
       <div class="sheet-colors"><span class="muted">Color rápido (aplica a esta luz):</span> ${quickColors.map(([label, c], n) =>
         `<button type="button" class="sheet-color" data-sheet-color="${n}" data-fixture="${esc(f.id)}" style="--c:rgb(${Math.min(255, c[0] + c[3])},${Math.min(255, c[1] + c[3])},${Math.min(255, c[2] + c[3])})">${esc(label)}</button>`).join('')}</div>
       ${macro >= 0 ? `<p><strong>Macro de color:</strong> anota qué color sale en cada combinación cuando la pruebes en físico.</p>
@@ -148,6 +149,8 @@ function createMovement(e) {
   $('deskSheets').addEventListener('click', e => {
     const colorButton = e.target.closest('[data-sheet-color]');
     const resetButton = e.target.closest('[data-sheet-reset]');
+    const editButton = e.target.closest('[data-sheet-edit]');
+    if (editButton) return openFixture(editButton.dataset.sheetEdit);
     if (colorButton) {
       const f = F(colorButton.dataset.fixture);
       const levels = P().values[f.id];
@@ -165,6 +168,14 @@ function createMovement(e) {
     }
   });
   $('deskSheets').addEventListener('change', e => {
+    const note = e.target.closest('[data-note]');
+    if (note) {
+      const f = F(note.dataset.fixture);
+      f.channelNotes ||= [];
+      f.channelNotes[+note.dataset.note] = note.value.trim();
+      save();
+      return toast('Nota guardada');
+    }
     const input = e.target.closest('[data-macro]');
     if (!input) return;
     const f = F(input.dataset.fixture);
