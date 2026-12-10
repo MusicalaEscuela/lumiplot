@@ -116,14 +116,14 @@ function makeMusicalaRig() {
   rig.depth = 5;
   rig.notes = 'Árbol izquierdo: Big Dipper, PAR y cabeza móvil. Árbol derecho: Big Dipper y PAR. ' +
     'Banco 1 = momento bajo (CHASE 1), banco 2 = mucha luz (CHASE 2), bancos 3 y 4 = momento loco / rave (CHASE 3), banco 5 = looks fijos. ' +
-    'Dirección en cada equipo: Big Dipper Izq A001, PAR Izq A017, Big Dipper Der A033, PAR Der A049, cabeza móvil LM70 d065 (14CH). Verifica el orden de canales con el manual de cada luz.';
+    'Dirección en cada equipo: SCAN 1 PAR Izq A001, SCAN 2 Big Dipper Izq A017, SCAN 3 Big Dipper Der A033, SCAN 4 cabeza móvil LM70 d049 (14CH), SCAN 5 PAR Der A065. Verifica el orden de canales con el manual de cada luz.';
   const dipper = ['Dimmer', 'Rojo', 'Verde', 'Azul', 'Blanco', 'Estrobo'];
   rig.fixtures = [
-    fixture('Big Dipper Izq', 'Wash', dipper, 1, deskAddress(1), 6, 22, 'Árbol izquierdo', 270),
-    fixture('PAR Izq', 'PAR LED', profiles.par6, 1, deskAddress(2), 6, 78, 'Árbol izquierdo', 270),
-    fixture('Cabeza móvil LM70', 'Moving head', lm70Channels, 1, deskAddress(5), 12, 50, 'Árbol izquierdo', 270),
+    fixture('Big Dipper Izq', 'Wash', dipper, 1, deskAddress(2), 6, 22, 'Árbol izquierdo', 270),
+    fixture('PAR Izq', 'PAR LED', profiles.par6, 1, deskAddress(1), 6, 78, 'Árbol izquierdo', 270),
+    fixture('Cabeza móvil LM70', 'Moving head', lm70Channels, 1, deskAddress(4), 12, 50, 'Árbol izquierdo', 270),
     fixture('Big Dipper Der', 'Wash', dipper, 1, deskAddress(3), 94, 22, 'Árbol derecho', 90),
-    fixture('PAR Der', 'PAR LED', profiles.par6, 1, deskAddress(4), 94, 78, 'Árbol derecho', 90)
+    fixture('PAR Der', 'PAR LED', profiles.par6, 1, deskAddress(5), 94, 78, 'Árbol derecho', 90)
   ];
   // Orden del arreglo (no de SCAN): 0 BD Izq, 1 PAR Izq, 2 móvil, 3 BD Der, 4 PAR Der.
   rig.fixtures.forEach(f => { f.model = f.type === 'PAR LED' ? 'PAR LED Musicala · 6CH' : 'Perfil genérico (verificar manual)'; });

@@ -216,12 +216,14 @@ function renderDesk() {
   $('deskAsk').querySelector('[type=submit]').disabled = !isDeskProject() || !P().fixtures.length;
   resetDeskProposal();
   $('deskPatch').innerHTML = P().fixtures.length ? `<div class="tablewrap"><table>
-    <thead><tr><th>Luminaria</th><th>DMX inicial</th><th>Marcar en el equipo</th><th>Asignación</th><th></th></tr></thead>
+    <thead><tr><th>Luminaria</th><th>DMX inicial</th><th>Marcar en el equipo</th><th>Asignación</th><th>Cambiar a SCAN</th><th></th></tr></thead>
     <tbody>${P().fixtures.map(f => {
       const issue = deskIssue(f);
       const info = issue || 'SCAN ' + deskScan(f);
       return `<tr><td>${esc(f.name)}</td><td>U${f.universe} · ${f.address}</td><td><strong>${dmxDisplay(f.address)}</strong> · ${f.channels.length} CH</td>
-        <td class="${issue ? 'bad' : 'ok'}">${info}</td><td><button data-desk-edit="${esc(f.id)}">Editar</button></td></tr>`;
+        <td class="${issue ? 'bad' : 'ok'}">${info}</td><td><select data-desk-scan="${esc(f.id)}" aria-label="SCAN de ${esc(f.name)}">${
+          f.universe === 1 && Number.isInteger(deskScan(f)) ? '' : '<option value="">—</option>'}${deskNumbers(deskBlocks).map(n =>
+          `<option value="${n}"${deskScan(f) === n && f.universe === 1 ? ' selected' : ''}>SCAN ${n} · A${String(deskAddress(n)).padStart(3, '0')}</option>`).join('')}</select></td><td><button data-desk-edit="${esc(f.id)}">Editar</button></td></tr>`;
     }).join('')}</tbody></table></div>` : '<p>Agrega luminarias desde el plano o abre la práctica.</p>';
   updateDeskFaders();
   selectDeskMemory();
@@ -288,6 +290,21 @@ function initDesk() {
     if (!fixture) return;
     switchTab('plot');
     selectFx(fixture.id);
+  };
+  $('deskPatch').onchange = e => {
+    const select = e.target.closest('[data-desk-scan]');
+    if (!select || !select.value) return;
+    const fixture = F(select.dataset.deskScan);
+    const target = deskAddress(Number(select.value));
+    const other = P().fixtures.find(f => f !== fixture && f.universe === 1 && f.address === target);
+    if (other) {
+      other.address = fixture.universe === 1 ? fixture.address : freeDeskAddress() ?? other.address;
+      toast(`${fixture.name} ↔ ${other.name}: se intercambiaron los SCAN`);
+    } else toast(`${fixture.name} → SCAN ${select.value}`);
+    fixture.universe = 1;
+    fixture.address = target;
+    markDirty();
+    renderAll();
   };
   $('deskPatch').onclick = e => {
     const button = e.target.closest('[data-desk-edit]');
