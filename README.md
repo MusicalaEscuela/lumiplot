@@ -18,7 +18,7 @@ Registro de iluminación DMX: plano, patch y memorias de consola.
 6. Para reproducir el montaje en físico, edita cada luminaria con el orden de canales del modo DMX de su manual. **Patch DMX → Autoasignar universo** reserva un bloque por equipo en U1. **Guía DMX-384B → Memoria para grabar** muestra el cableado y los valores por fader de la escena elegida y permite imprimirlos.
 
 ## Montaje Musicala (predeterminado)
-Dos árboles. Orden en la consola: SCAN 1 PAR Izq (A001), SCAN 2 Big Dipper Izq (A017), SCAN 3 Big Dipper Der (A033), SCAN 4 cabeza móvil LM70 (d049, 14CH), SCAN 5 PAR Der (A065). Se puede cambiar en Guía DMX-384B con el selector de SCAN. Los PAR son de 6 canales: Dimmer, Rojo, Verde, Azul, Estrobo, Cambio de color.
+Dos árboles. Orden en la consola: SCAN 1 PAR Izq (A001), SCAN 2 Big Dipper Izq (A017), SCAN 3 cabeza móvil LM70 (d033, 14CH), SCAN 4 Big Dipper Der (A049), SCAN 5 PAR Der (A065). Se puede cambiar en Guía DMX-384B con el selector de SCAN. Los PAR son de 6 canales: Dimmer, Rojo, Verde, Azul, Estrobo, Cambio de color.
 - Banco 1 · CHASE 1: momento bajo. Banco 2 · CHASE 2: mucha luz. Bancos 3–4 · CHASE 3: rave de 16 pasos (CHASE 4 = sin estrobo). Banco 5: looks fijos. Banco 6 · CHASE 5: respiración. Banco 7 · CHASE 6: ola Musicala. Banco 8: móvil protagonista. Banco 9: ambientes. Banco 10: ping-pong (ejercicio).
 - Colores tomados del manual de marca Musicala 2026 (Bach, Mozart, Beethoven, Vivaldi, Brahms).
 - Guía DMX-384B: glosario, mapa de bancos y tutorial paso a paso para programar cada chase en la consola real.

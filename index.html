@@ -22,6 +22,7 @@
       <div><h3>Probar una luz</h3><p>Pulsa un SCAN o una luz del escenario. Mueve el dimmer y los canales de color. Para una cabeza móvil, prueba Pan y Tilt. Vuelve a pulsar un SCAN para deseleccionarlo.</p></div>
       <div><h3>Guardar un preset</h3><p>1) <strong>Mantén</strong> PROGRAM ~3 s hasta que parpadee. 2) Por cada luz: pulsa su SCANNER, mueve sus faders, vuelve a pulsar el SCANNER para soltarla. 3) Pulsa <strong>MIDI/ADD</strong>. 4) Elige el banco con BANK ▲▼. 5) Pulsa <strong>SCENE</strong> → los LEDs parpadean = guardado. 6) Mantén PROGRAM para salir. Ojo: SCENE sin MIDI/ADD antes <em>carga</em> la escena en vez de grabarla. La Guía DMX-384B te da los valores exactos de cada escena.</p></div>
       <div><h3>Repetir un movimiento</h3><p>Graba dos posiciones en escenas distintas. En PROGRAM, elige un CHASE. Para cada paso, selecciona el banco, pulsa la escena y luego MIDI/ADD. Sal con PROGRAM y pulsa AUTO con ese chase seleccionado. Ajusta SPEED y FADE TIME. Con AUTO activo, dos pulsaciones de TAP SYNC marcan el intervalo. Para avanzar a mano con cada golpe, activa MUSIC y pulsa Golpe.</p></div>
+      <div><h3>¿Qué es un chase?</h3><p>Una <strong>playlist de escenas</strong> que la consola pasa sola, en bucle. Primero grabas las escenas; luego, en PROGRAM, pulsas CHASE 1–6 y por cada paso: banco → SCENE → MIDI/ADD. Para reproducir: CHASE + AUTO. SPEED = duración de cada paso, FADE = suavidad. Aquí puedes probar: pulsa CHASE 3 y AUTO. Tutorial completo en la Guía DMX-384B.</p></div>
       <div><h3>¿Solo 8 escenas? No: 240</h3><p>Los botones SCENE 1–8 son las escenas de <strong>un banco</strong>. La DMX-384B tiene <strong>30 bancos</strong> (BANK ▲▼), es decir 30 × 8 = <strong>240 escenas</strong>. Cuando llenes el banco 1, sube al banco 2 y sigue grabando en SCENE 1–8. Un CHASE puede tomar pasos de cualquier banco, así que un movimiento de 16 o 30 posiciones cabe en un solo chase (hay 6 chases).</p></div>
       <div><h3>Ordenar los bancos</h3><p>Usa un banco por momento: así no se te mezclan. En el montaje Musicala: <strong>Banco 1</strong> momento bajo · <strong>Banco 2</strong> mucha luz · <strong>Bancos 3 y 4</strong> rave (16 posiciones de la móvil) · <strong>Banco 5</strong> looks fijos (entrada, calma, final, apagado) · <strong>Banco 6</strong> respiración · <strong>Banco 7</strong> ola Musicala · <strong>Banco 8</strong> la móvil como protagonista (solista, público, fondo) · <strong>Banco 9</strong> ambientes (Musicala total, atardecer, océano, fuego…) · <strong>Banco 10</strong> ping-pong para practicar tu propio chase. El mapa completo está en la Guía DMX-384B. Anota en papel qué hay en cada banco y pégalo junto a la consola.</p></div>
       <div><h3>Recetas para el show</h3><p><strong>Momento bajo:</strong> CHASE 1 + AUTO, SPEED 4–6 s, FADE 3 s (cambios lentos). <strong>Mucha luz:</strong> CHASE 2, SPEED 2 s, FADE 1 s. <strong>Momento loco:</strong> CHASE 3, SPEED 0.3–0.6 s y FADE 0, o usa TAP SYNC al ritmo de la canción. CHASE 4 es el rave sin estrobo. <strong>CHASE 5 Respiración:</strong> SPEED 2 s, FADE 2 s. <strong>CHASE 6 Ola Musicala:</strong> SPEED 1 s, FADE 1 s. Para un golpe fijo, apaga AUTO y pulsa la escena del banco 5.</p></div>
@@ -122,7 +123,38 @@
         <p class="muted"><strong>Cómo ajustar en la consola:</strong> repetición = el chase se repite solo; duración de cada paso = SPEED; transición = FADE TIME (con FADE alto el movimiento sale redondo; con FADE 0 salta de punto a punto). Si 8 pasos se ven bruscos, usa 12–16.</p>
       </details>
       <details class="desk-learn" open><summary>🗂️ Mapa de bancos de este proyecto</summary><div id="deskBankMap"></div></details>
-      <details class="desk-learn" open><summary>🔁 Tutorial: programar un chase en la consola real</summary>
+      <details class="desk-learn desk-chase" open><summary>🔁 ¿Qué es un chase y cómo se hace?</summary>
+        <div class="chase-explain">
+          <div>
+            <h4>Qué es</h4>
+            <p>Un <strong>chase</strong> es como una <strong>playlist de escenas</strong>: le dices a la consola «pon la escena A, luego la B, luego la C…» y ella las va pasando sola, en bucle, mientras suena la canción.</p>
+            <p>Sirve para todo lo que <strong>se mueve o cambia</strong>: la cabeza móvil recorriendo el escenario, colores que se alternan, luces que «respiran», el momento rave.</p>
+            <p class="chase-flow"><span>Escena 1</span>→<span>Escena 2</span>→<span>Escena 3</span>→<span>Escena 4</span>→<span>↺ vuelve a la 1</span></p>
+          </div>
+          <div>
+            <h4>Lo que hay que saber</h4>
+            <ul>
+              <li><strong>Primero se graban las escenas</strong>, después el chase. El chase no guarda luces: solo guarda la <em>lista</em> de escenas.</li>
+              <li>La consola tiene <strong>6 chases</strong> (botones CHASE 1–6) y cada uno puede tener muchos pasos, de <strong>cualquier banco</strong>.</li>
+              <li><strong>SPEED</strong> = cuánto dura cada paso. <strong>FADE TIME</strong> = qué tan suave pasa de una escena a otra (0 = salto seco, más alto = transición suave).</li>
+              <li><strong>TAP SYNC</strong>: tócalo al ritmo de la música y el chase sigue ese ritmo.</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Cómo se hace (resumen)</h4>
+            <ol>
+              <li>Graba las escenas (ver «Memoria para grabar» abajo).</li>
+              <li><strong>Mantén PROGRAM ~3 s</strong> hasta que parpadee.</li>
+              <li>Pulsa <strong>CHASE</strong> (1–6) donde lo vas a guardar.</li>
+              <li>Por cada paso: <strong>BANK ▲▼</strong> al banco → <strong>SCENE</strong> → <strong>MIDI/ADD</strong>. Repite en el orden que quieras que suene.</li>
+              <li><strong>Mantén PROGRAM</strong> para salir.</li>
+              <li>Para reproducir: pulsa <strong>CHASE</strong> y luego <strong>AUTO/DEL</strong>. Ajusta SPEED y FADE TIME.</li>
+            </ol>
+            <p class="muted">Ojo: al programar un chase el orden es SCENE → MIDI/ADD (al revés que al grabar una escena, que es MIDI/ADD → SCENE).</p>
+          </div>
+        </div>
+        <h4>Paso a paso exacto para cada chase de este proyecto</h4>
+        <p class="muted">Elige el chase y te digo qué botón pulsar en cada paso. Antes, pruébalo en Ensayo en vivo (CHASE + AUTO) para ver si te gusta.</p>
         <div class="actions desk-controls"><label>Chase<select id="deskChase"></select></label></div>
         <div id="deskChaseSteps"></div>
       </details>

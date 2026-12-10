@@ -71,3 +71,8 @@
 .rec-n{flex:none;width:28px;height:28px;border-radius:50%;background:#a8f45c;color:#111827;font-weight:800;display:grid;place-items:center}
 .rec-sub{margin:6px 0 0;padding-left:18px}.rec-sub li{margin:4px 0}
 .desk-trouble{border-color:#fbbf24}
+.desk-chase{border-color:#a8f45c}
+.chase-explain{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:8px 0 14px}
+.chase-explain h4{margin:4px 0 6px;color:#a8f45c}
+.chase-flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chase-flow span{background:#26364a;border-radius:8px;padding:3px 8px}

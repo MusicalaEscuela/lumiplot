@@ -165,7 +165,7 @@ function renderDeskLearning() {
   $('deskChaseSteps').innerHTML = `
     <p><strong>Antes:</strong> graba en la consola todas las escenas que usa este chase (usa «Memoria para grabar» abajo, una por una). Un chase solo guarda <em>referencias</em> a escenas: si la escena no está grabada, el paso sale vacío.</p>
     <ol>
-      <li>Mantén <strong>PROGRAM</strong> presionado hasta que se encienda su luz.</li>
+      <li>Mantén <strong>PROGRAM</strong> presionado unos 3 segundos hasta que su LED <strong>parpadee</strong>.</li>
       <li>Pulsa <strong>CHASE ${number}</strong>. Si ya tenía pasos y quieres empezar de cero, bórralos primero (en PROGRAM: <strong>AUTO/DEL</strong> + el chase; revisa el manual de tu unidad).</li>
       ${rows}
       <li>Mantén <strong>PROGRAM</strong> para salir.</li>
