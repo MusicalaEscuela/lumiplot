@@ -18,12 +18,19 @@ Registro de iluminación DMX: plano, patch y memorias de consola.
 6. Para reproducir el montaje en físico, edita cada luminaria con el orden de canales del modo DMX de su manual. **Patch DMX → Autoasignar universo** reserva un bloque por equipo en U1. **Guía DMX-384B → Memoria para grabar** muestra el cableado y los valores por fader de la escena elegida y permite imprimirlos.
 
 ## Montaje Musicala (predeterminado)
-Dos árboles. Izquierdo: Big Dipper (A001), PAR (A017), cabeza móvil (A033). Derecho: Big Dipper (A049), PAR (A065).
+Dos árboles. Izquierdo: Big Dipper (A001), PAR (A017) y cabeza móvil Big Dipper LM70 (d065, SCAN 5, modo 14CH). Derecho: Big Dipper (A033), PAR (A049).
 - Banco 1 · CHASE 1: momento bajo. Banco 2 · CHASE 2: mucha luz. Bancos 3–4 · CHASE 3: rave de 16 pasos (CHASE 4 = sin estrobo). Banco 5: looks fijos. Banco 6 · CHASE 5: respiración. Banco 7 · CHASE 6: ola Musicala. Banco 8: móvil protagonista. Banco 9: ambientes. Banco 10: ping-pong (ejercicio).
 - Colores tomados del manual de marca Musicala 2026 (Bach, Mozart, Beethoven, Vivaldi, Brahms).
 - Guía DMX-384B: glosario, mapa de bancos y tutorial paso a paso para programar cada chase en la consola real.
 - No hay límite de 8 escenas: son 30 bancos × 8 = 240 escenas, y un chase puede combinar pasos de varios bancos.
 - Los colores están en `musicalaPalette` (live.js).
+
+## Cabeza móvil LM70 (14CH)
+- Canal 6 es Dimmer/Estrobo por rangos: 0–7 apagado, 8–134 intensidad, 135–239 estrobo, 240–255 fijo. El simulador lo respeta.
+- Pan 540°, Tilt 270°. Canal 14 = Reset (150–255 reinicia): nunca grabarlo en una escena; la app avisa si una escena lo tiene alto.
+- Guía DMX-384B → Fichas técnicas: tabla de los 16 faders con rangos, colores rápidos, registro de macros de color, botón de reinicio con confirmación y diagnóstico.
+- Guía DMX-384B → Generador de movimientos: barrido horizontal/vertical, círculo, ocho, diagonal, cuadrado, zigzag y punto fijo, con centro, amplitud, pasos, color, intensidad, velocidad de motor y sentido; crea las escenas y el chase.
+- La app no envía DMX: es simulador y guía para programar la consola. Para controlar luces directo haría falta una interfaz USB-DMX.
 
 ## Publicación
 Es una web estática, sin dependencias. Publica los archivos de esta carpeta en GitHub Pages, Firebase Hosting o similar. Con HTTPS o localhost, el service worker permite abrir la app sin conexión después de una primera carga; la instalación como PWA depende del navegador. Cada navegador/origen conserva sus propios datos. No hay sincronización en nube.

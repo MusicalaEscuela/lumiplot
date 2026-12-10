@@ -81,25 +81,54 @@ const musicalaPalette = {
   rojo: [255, 0, 0], verde: [0, 255, 60], blanco: [255, 255, 255, 255], negro: [0, 0, 0]
 };
 
+// Big Dipper LM70 (Wash RGBW), modo 14 canales. Ficha técnica de Musicala (Cata).
+const lm70Channels = ['Pan', 'Pan fino', 'Tilt', 'Tilt fino', 'Velocidad motor', 'Dimmer/Estrobo',
+  'Rojo', 'Verde', 'Azul', 'Blanco', 'Macro color', 'Velocidad color', 'Auto/Sonido', 'Reset'];
+const lm70Sheet = {
+  model: 'Big Dipper LM70 · Wash RGBW · 14CH',
+  notes: [
+    '', '', '', '', 'Velocidad de los motores (comprobar el sentido en físico).',
+    '0–7 sin luz · 8–134 intensidad regulable · 135–239 estrobo lento→rápido · 240–255 luz fija al 100%.',
+    '', '', '', '',
+    '0–7 base · 8–231 combinaciones 2–17 (cada ~14) · 232–255 saltos de color. Anota aquí qué color sale en cada combinación.',
+    '0–255 velocidad de los efectos de color.',
+    '0–7 manual · 8–127 programas automáticos 1–8 · 128–255 programas por sonido 1–8.',
+    '⚠️ 150–255 REINICIA la cabeza móvil. Nunca grabes este canal arriba de 149 en una escena.'
+  ],
+  diagnostics: {
+    'Control DMX': 'Funciona', 'Pan': 'Funciona', 'Tilt': 'Funciona', 'LED rojo': 'Funciona',
+    'LED azul': 'Funciona', 'LED blanco': 'Funciona', 'Automático desde la luz': 'Funciona',
+    'LED verde': 'Por revisar (se ve débil)', 'Automático desde canal 13': 'Por revisar',
+    'Canales 12–14': 'Comprobar contra la última página del manual'
+  }
+};
+// Convierte una intensidad 0–255 al canal combinado Dimmer/Estrobo de la LM70.
+// Las posiciones se diseñaron para 360°; la LM70 gira 540°, así que se escalan para cubrir lo mismo.
+const lm70Pan = pan => Math.round(128 + (pan - 128) * 360 / 540);
+const lm70Dimmer = level => level <= 0 ? 0 : level >= 250 ? 255 : Math.round(8 + level / 255 * 126);
+
 function makeMusicalaRig() {
   const rig = project('Musicala · 2 árboles + efectos');
   rig.console = deskModel;
-  rig.musicalaRig = 4;
+  rig.musicalaRig = 5;
   rig.venue = 'Musicala';
   rig.width = 8;
   rig.depth = 5;
   rig.notes = 'Árbol izquierdo: Big Dipper, PAR y cabeza móvil. Árbol derecho: Big Dipper y PAR. ' +
     'Banco 1 = momento bajo (CHASE 1), banco 2 = mucha luz (CHASE 2), bancos 3 y 4 = momento loco / rave (CHASE 3), banco 5 = looks fijos. ' +
-    'Dirección en cada equipo: A001, A017, A033, A049, A065. Verifica el orden de canales con el manual de cada luz.';
+    'Dirección en cada equipo: Big Dipper Izq A001, PAR Izq A017, Big Dipper Der A033, PAR Der A049, cabeza móvil LM70 d065 (14CH). Verifica el orden de canales con el manual de cada luz.';
   const dipper = ['Dimmer', 'Rojo', 'Verde', 'Azul', 'Blanco', 'Estrobo'];
   rig.fixtures = [
     fixture('Big Dipper Izq', 'Wash', dipper, 1, deskAddress(1), 6, 22, 'Árbol izquierdo', 270),
     fixture('PAR Izq', 'PAR LED', profiles.par7, 1, deskAddress(2), 6, 78, 'Árbol izquierdo', 270),
-    fixture('Cabeza móvil', 'Moving head', profiles.moving8, 1, deskAddress(3), 12, 50, 'Árbol izquierdo', 270),
-    fixture('Big Dipper Der', 'Wash', dipper, 1, deskAddress(4), 94, 22, 'Árbol derecho', 90),
-    fixture('PAR Der', 'PAR LED', profiles.par7, 1, deskAddress(5), 94, 78, 'Árbol derecho', 90)
+    fixture('Cabeza móvil LM70', 'Moving head', lm70Channels, 1, deskAddress(5), 12, 50, 'Árbol izquierdo', 270),
+    fixture('Big Dipper Der', 'Wash', dipper, 1, deskAddress(3), 94, 22, 'Árbol derecho', 90),
+    fixture('PAR Der', 'PAR LED', profiles.par7, 1, deskAddress(4), 94, 78, 'Árbol derecho', 90)
   ];
+  // Orden del arreglo (no de SCAN): 0 BD Izq, 1 PAR Izq, 2 móvil, 3 BD Der, 4 PAR Der.
   rig.fixtures.forEach(f => { f.model = 'Perfil genérico (verificar manual)'; });
+  Object.assign(rig.fixtures[2], {model: lm70Sheet.model, motion: {panRange: 540, tiltRange: 270},
+    channelNotes: lm70Sheet.notes, diagnostics: lm70Sheet.diagnostics});
   const L = [0, 1, 2];
   // look({left, right, mover, dim, moverDim, pan, tilt, strobe:[indices], strobeLevel})
   const look = o => {
@@ -108,8 +137,9 @@ function makeMusicalaRig() {
       const color = i === 2 ? o.mover : L.includes(i) ? o.left : o.right;
       const [r, g, b, w = 0] = color;
       const level = {d: i === 2 ? (o.moverDim ?? o.dim) : (o.dims?.[i] ?? o.dim), r, g, b, w,
-        pan: o.pan ?? 128, tilt: o.tilt ?? 150,
+        pan: lm70Pan(o.pan ?? 128), tilt: o.tilt ?? 150,
         estrobo: (o.strobe || []).includes(i) ? (o.strobeLevel ?? 200) : 0};
+      level['dimmer/estrobo'] = (o.strobe || []).includes(i) ? 200 : lm70Dimmer(level.d);
       values[f.id] = f.channels.map(name => level[channelKind(name)] ?? 0);
     });
     return values;
@@ -161,8 +191,9 @@ function makeMusicalaRig() {
     const values = {};
     rig.fixtures.forEach((f, i) => {
       const [r, g, b, w = 0] = colors[i];
-      const level = {d: dims[i] ?? 255, r, g, b, w, pan: extra.pan ?? 128, tilt: extra.tilt ?? 150,
+      const level = {d: dims[i] ?? 255, r, g, b, w, pan: lm70Pan(extra.pan ?? 128), tilt: extra.tilt ?? 150,
         estrobo: (extra.strobe || []).includes(i) ? extra.strobeLevel ?? 200 : 0};
+      level['dimmer/estrobo'] = (extra.strobe || []).includes(i) ? 200 : lm70Dimmer(level.d);
       values[f.id] = f.channels.map(name => level[channelKind(name)] ?? 0);
     });
     return values;

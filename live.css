@@ -55,3 +55,12 @@
 .desk-bank-name{min-width:150px;padding:4px 6px}
 .desk-scene-name{background:none;border:1px dashed transparent;padding:2px 4px;color:inherit;cursor:pointer;font:inherit}
 .desk-scene-name:hover{border-color:#a8f45c}
+.sheet{margin:6px 0}.sheet summary{cursor:pointer}
+.sheet-danger td{color:#fb7185}
+.sheet-colors{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.sheet-color{border-left:14px solid var(--c);padding:3px 8px;font-size:.85em}
+.sheet-macros{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px}
+.sheet-macros input{width:100%}
+.sheet-diag li.ok{color:#a8f45c}.sheet-diag li.bad{color:#fbbf24}
+.move-form{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;align-items:end}
+.move-form input,.move-form select{width:100%}.move-check{display:flex;gap:6px;align-items:center}

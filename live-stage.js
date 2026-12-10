@@ -156,15 +156,20 @@ function createLiveStage(container, onFixtureClick) {
     const channels = {};
     fixture.channels.forEach((channel, i) => { channels[channelKind(channel)] = levels[i]; });
     const hasColor = ['r', 'g', 'b', 'w'].some(kind => kind in channels);
-    const master = blackout ? 0 : (channels.d ?? 255) / 255;
+    // Canal combinado (p. ej. LM70): 0–7 apagado, 8–134 dimmer, 135–239 estrobo, 240–255 fijo.
+    const combo = channels['dimmer/estrobo'] ?? channels['dimmer/strobe'];
+    const comboLevel = combo === undefined ? undefined
+      : combo < 8 ? 0 : combo < 135 ? (combo - 8) / 126 : 1;
+    const master = blackout ? 0 : comboLevel ?? (channels.d ?? 255) / 255;
     const rgb = ['r', 'g', 'b'].map(kind => hasColor
       ? Math.min(255, (channels[kind] || 0) + (channels.w || 0))
       : 255);
     const peak = Math.max(...rgb);
     // Strobe: 0–9 = abierto; 10–255 = destellos de ~1 a 20 por segundo.
-    const strobeLevel = channels.estrobo ?? channels.strobe ?? channels.shutter ?? 0;
-    const flashing = !blackout && strobeLevel >= 10 && peak > 0 && master > 0;
-    const rate = 1 + (strobeLevel - 10) / 245 * 19;
+    const comboStrobe = combo >= 135 && combo < 240;
+    const strobeLevel = comboStrobe ? combo : channels.estrobo ?? channels.strobe ?? channels.shutter ?? 0;
+    const flashing = !blackout && (comboStrobe || strobeLevel >= 10) && peak > 0 && master > 0;
+    const rate = comboStrobe ? 1 + (combo - 135) / 104 * 19 : 1 + (strobeLevel - 10) / 245 * 19;
     const flashOn = !flashing || (performance.now() / 1000 * rate) % 1 < 0.3;
     const intensity = flashOn ? peak / 255 * master : 0;
     const hue = peak ? rgb.map(component => Math.round(255 * component / peak)) : [0, 0, 0];

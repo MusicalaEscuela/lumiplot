@@ -96,6 +96,31 @@
           <dt>BLACKOUT</dt><dd>Apaga toda la salida al instante. Si “no prende nada”, revisa que no esté activo.</dd>
         </dl>
       </details>
+      <details class="desk-learn"><summary>📋 Fichas técnicas de las luces</summary><div id="deskSheets"></div></details>
+      <details class="desk-learn"><summary>🌀 Generador de movimientos (cabeza móvil)</summary>
+        <p class="muted">Crea las escenas de un movimiento y las encadena en un chase, listo para probar en Ensayo en vivo y copiar a la consola. Las demás luces conservan los valores que tengan en este momento.</p>
+        <form id="moveForm" class="move-form">
+          <label>Cabeza móvil<select id="moveFixture"></select></label>
+          <label>Movimiento<select id="movePattern">
+            <option value="h">Barrido horizontal</option><option value="v">Barrido vertical</option>
+            <option value="circle">Círculo</option><option value="eight">Figura de ocho</option>
+            <option value="diag">Diagonal</option><option value="square">Cuadrado</option>
+            <option value="zigzag">Zigzag</option><option value="fixed">Punto fijo</option></select></label>
+          <label>Pasos<input id="moveSteps" type="number" min="2" max="16" value="8"></label>
+          <label>Centro Pan (0–255)<input id="movePan" type="number" min="0" max="255" value="128"></label>
+          <label>Centro Tilt (0–255)<input id="moveTilt" type="number" min="0" max="255" value="150"></label>
+          <label>Amplitud (%)<input id="moveAmp" type="number" min="5" max="100" value="40"></label>
+          <label>Color<select id="moveColor"></select></label>
+          <label>Intensidad (%)<input id="moveDim" type="number" min="0" max="100" value="100"></label>
+          <label>Velocidad motor (0–255)<input id="moveMotor" type="number" min="0" max="255" value="0"></label>
+          <label class="move-check"><input id="moveReverse" type="checkbox"> Sentido inverso</label>
+          <label>Desde el banco<input id="moveBank" type="number" min="1" max="30" value="11"></label>
+          <label>Guardar en CHASE<select id="moveChase"><option value="0">No asignar</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+          <button class="primary" type="submit">Crear movimiento</button>
+        </form>
+        <p id="moveResult" role="status"></p>
+        <p class="muted"><strong>Cómo ajustar en la consola:</strong> repetición = el chase se repite solo; duración de cada paso = SPEED; transición = FADE TIME (con FADE alto el movimiento sale redondo; con FADE 0 salta de punto a punto). Si 8 pasos se ven bruscos, usa 12–16.</p>
+      </details>
       <details class="desk-learn" open><summary>🗂️ Mapa de bancos de este proyecto</summary><div id="deskBankMap"></div></details>
       <details class="desk-learn" open><summary>🔁 Tutorial: programar un chase en la consola real</summary>
         <div class="actions desk-controls"><label>Chase<select id="deskChase"></select></label></div>
@@ -144,4 +169,4 @@
   <label class="motion-check"><input type="checkbox" id="fxInvertTilt"> Invertir Tilt</label></div>
   <small>Para movimiento de 16 bits, incluye Pan, Pan fino, Tilt y Tilt fino en el orden indicado por el fabricante.</small>
 </details></div><div class="actions end"><button type="button" data-close="fixtureDialog">Cancelar</button><button class="primary" type="submit">Guardar luminaria</button></div></form></dialog>
-<dialog id="sceneDialog"><form id="sceneForm"><div class="sectionhead"><h2 id="sceneTitle">Guardar escena</h2><button type="button" data-close="sceneDialog">✕</button></div><div class="formgrid"><label>Nombre<input id="scName" required maxlength="80" placeholder="Ej. Entrada azul"></label><label>Banco / escena de consola<input id="scBank" placeholder="Ej. Banco 2 · escena 4"></label><label>Fade (segundos)<input id="scFade" type="number" min="0" max="999" step="0.1"></label><label>Hold (segundos)<input id="scHold" type="number" min="0" max="999" step="0.1"></label><label class="full">Notas / canción / momento<textarea id="scNotes" rows="3"></textarea></label></div><p class="muted" id="sceneDialogHint"></p><div class="actions end"><button type="button" data-close="sceneDialog">Cancelar</button><button class="primary" type="submit">Guardar</button></div></form></dialog><div id="toast" role="status"></div><script src="desk.js"></script><script src="console-engine.js"></script><script src="console-surface.js"></script><script src="live-stage.js"></script><script src="live.js"></script><script src="app.js"></script></body></html>
+<dialog id="sceneDialog"><form id="sceneForm"><div class="sectionhead"><h2 id="sceneTitle">Guardar escena</h2><button type="button" data-close="sceneDialog">✕</button></div><div class="formgrid"><label>Nombre<input id="scName" required maxlength="80" placeholder="Ej. Entrada azul"></label><label>Banco / escena de consola<input id="scBank" placeholder="Ej. Banco 2 · escena 4"></label><label>Fade (segundos)<input id="scFade" type="number" min="0" max="999" step="0.1"></label><label>Hold (segundos)<input id="scHold" type="number" min="0" max="999" step="0.1"></label><label class="full">Notas / canción / momento<textarea id="scNotes" rows="3"></textarea></label></div><p class="muted" id="sceneDialogHint"></p><div class="actions end"><button type="button" data-close="sceneDialog">Cancelar</button><button class="primary" type="submit">Guardar</button></div></form></dialog><div id="toast" role="status"></div><script src="desk.js"></script><script src="console-engine.js"></script><script src="console-surface.js"></script><script src="live-stage.js"></script><script src="live.js"></script><script src="app.js"></script><script src="fixtures-tools.js"></script></body></html>
