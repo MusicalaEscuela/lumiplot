@@ -1,0 +1,147 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111827"><meta name="description" content="Plano, patch y memorias de iluminación DMX"><title>LumiPlot · Ensayo de iluminación</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="live.css"><link rel="stylesheet" href="live-stage.css"><link rel="stylesheet" href="console-surface.css"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"></head><body>
+<header class="top"><div class="brand"><span class="mark">✳</span><div><b>Lumi<span>Plot</span></b><small>DISEÑO DE ILUMINACIÓN</small></div></div><div class="project"><label for="projectSelect">Proyecto</label><select id="projectSelect"></select><button id="newProject" title="Nuevo proyecto">＋</button></div><div class="topactions"><span id="saveStatus" class="muted">Guardado local</span><button id="importBtn">Importar</button><button id="exportBtn">Exportar</button><input id="fileInput" type="file" accept=".json,application/json" hidden></div></header>
+<nav class="nav" aria-label="Vistas del proyecto">
+  <button data-tab="live">Ensayo en vivo</button><button data-tab="plot">Plano</button><button data-tab="patch">Patch DMX</button><button data-tab="scenes">Escenas y cues</button><button data-tab="desk">Guía DMX-384B</button><button data-tab="setup">Proyecto</button>
+</nav>
+<main><section id="liveTab" class="hidden" aria-labelledby="liveTitle">
+  <div class="live-heading">
+    <div><h1 id="liveTitle">Ensayo en vivo</h1><p id="liveProjectLabel"></p></div>
+    <div class="live-tools">
+      <button type="button" id="liveHelp" aria-controls="liveCoach" aria-expanded="false">Cómo usar la mesa</button>
+      <button type="button" id="liveAssistant" aria-controls="liveAssistantDialog">Asistente de escena</button>
+    </div>
+  </div>
+  <div id="liveSetup" class="live-setup" hidden><span id="liveSetupText"></span><div class="actions">
+    <button type="button" class="primary" id="livePractice">Abrir práctica</button>
+    <button type="button" id="liveEnable">Usar DMX-384B en este proyecto</button>
+    <button type="button" id="livePatch">Revisar patch</button>
+    <button type="button" id="liveAdd">Añadir luminaria</button>
+  </div></div>
+  <div id="liveCoach" hidden>
+    <div class="live-coach-grid">
+      <div><h3>Probar una luz</h3><p>Pulsa un SCAN o una luz del escenario. Mueve el dimmer y los canales de color. Para una cabeza móvil, prueba Pan y Tilt. Vuelve a pulsar un SCAN para deseleccionarlo.</p></div>
+      <div><h3>Guardar un preset</h3><p>Pulsa PROGRAM, ajusta los faders y pulsa MIDI/ADD. Elige el banco y pulsa SCENE 1–8 para guardar. Sal con PROGRAM y pulsa la misma escena para recuperarla.</p></div>
+      <div><h3>Repetir un movimiento</h3><p>Graba dos posiciones en escenas distintas. En PROGRAM, elige un CHASE. Para cada paso, selecciona el banco, pulsa la escena y luego MIDI/ADD. Sal con PROGRAM y pulsa AUTO con ese chase seleccionado. Ajusta SPEED y FADE TIME. Con AUTO activo, dos pulsaciones de TAP SYNC marcan el intervalo. Para avanzar a mano con cada golpe, activa MUSIC y pulsa Golpe.</p></div>
+      <div><h3>¿Solo 8 escenas? No: 240</h3><p>Los botones SCENE 1–8 son las escenas de <strong>un banco</strong>. La DMX-384B tiene <strong>30 bancos</strong> (BANK ▲▼), es decir 30 × 8 = <strong>240 escenas</strong>. Cuando llenes el banco 1, sube al banco 2 y sigue grabando en SCENE 1–8. Un CHASE puede tomar pasos de cualquier banco, así que un movimiento de 16 o 30 posiciones cabe en un solo chase (hay 6 chases).</p></div>
+      <div><h3>Ordenar los bancos</h3><p>Usa un banco por momento: así no se te mezclan. En el montaje Musicala: <strong>Banco 1</strong> momento bajo · <strong>Banco 2</strong> mucha luz · <strong>Bancos 3 y 4</strong> rave (16 posiciones de la móvil) · <strong>Banco 5</strong> looks fijos (entrada, calma, final, apagado) · <strong>Banco 6</strong> respiración · <strong>Banco 7</strong> ola Musicala · <strong>Banco 8</strong> la móvil como protagonista (solista, público, fondo) · <strong>Banco 9</strong> ambientes (Musicala total, atardecer, océano, fuego…) · <strong>Banco 10</strong> ping-pong para practicar tu propio chase. El mapa completo está en la Guía DMX-384B. Anota en papel qué hay en cada banco y pégalo junto a la consola.</p></div>
+      <div><h3>Recetas para el show</h3><p><strong>Momento bajo:</strong> CHASE 1 + AUTO, SPEED 4–6 s, FADE 3 s (cambios lentos). <strong>Mucha luz:</strong> CHASE 2, SPEED 2 s, FADE 1 s. <strong>Momento loco:</strong> CHASE 3, SPEED 0.3–0.6 s y FADE 0, o usa TAP SYNC al ritmo de la canción. CHASE 4 es el rave sin estrobo. <strong>CHASE 5 Respiración:</strong> SPEED 2 s, FADE 2 s. <strong>CHASE 6 Ola Musicala:</strong> SPEED 1 s, FADE 1 s. Para un golpe fijo, apaga AUTO y pulsa la escena del banco 5.</p></div>
+      <div><h3>Sacarle el jugo a la móvil</h3><p>Pan mueve de lado a lado y Tilt de cerca a lejos. Para que “recorra todo el escenario”, graba posiciones lejanas entre sí (izquierda-atrás, derecha-adelante, centro) y alterna; con FADE 0 salta como rave, con FADE alto barre suave. Cambia el color de la móvil en cada paso para que se note más. Usa el estrobo solo en golpes: cansa la vista si queda siempre encendido.</p></div>
+      <div><h3>Mezclar colores</h3><p>Rojo + Azul = magenta/violeta · Verde + Azul = cian · Rojo + Verde = amarillo/ámbar · todo + Blanco = blanco. Los colores se ven más vivos si un árbol usa uno y el otro árbol su contrario (magenta ↔ cian, violeta ↔ amarillo). Baja el Dimmer, no los colores, para momentos suaves: así el tono se mantiene.</p></div>
+    </div><button id="liveGuide">Abrir guía para la consola física</button>
+  </div>
+  <div class="live-workspace">
+    <div class="live-monitor"><div id="liveStage"></div>
+      <div class="live-monitor-footer"><span id="liveSceneName"></span><button id="liveEditPlot">Editar plano</button></div>
+    </div>
+    <div id="liveSurface"></div>
+  </div>
+</section><div class="workspace" id="plotTab"><section class="panel library"><div class="sectionhead"><div><h2>Luces</h2><small>Inventario del montaje</small></div><button class="primary" id="addFixture">＋</button></div><input id="fixtureSearch" placeholder="Buscar luminaria…" aria-label="Buscar luminaria"><div id="fixtureList" class="fixturelist"></div><div class="tip">Arrastra las luces en el plano. Usa Ctrl/⌘ o Shift para seleccionar varias. En pantallas táctiles, activa selección múltiple.</div><button id="multiToggle" class="wide">Selección múltiple: no</button></section>
+<section class="panel stagepanel"><div class="sectionhead"><div><h2>Plano de escenario</h2><small id="stageInfo"></small></div><div class="actions"><button id="snapToggle">Cuadrícula: sí</button><button id="blackout">Blackout visual</button><button id="printPlot">Imprimir</button></div></div><div class="stagewrap"><div id="stage" class="stage" aria-label="Plano de iluminación"><div class="stage-back">FONDO / UPSTAGE</div><div class="stage-front">PÚBLICO / DOWNSTAGE</div><div id="beams" class="beams"></div><div id="nodes" class="nodes"></div></div></div><div class="stagefoot"><span><i class="dot"></i> Previsualización aproximada</span><span id="selectionInfo"></span><button id="clearSelection">Deseleccionar</button></div><div class="quick"><div><small>MEMORIA ACTIVA</small><b id="activeSceneLabel">En edición</b></div><select id="quickScene" aria-label="Cargar escena"></select><button id="quickSave" class="primary">Guardar escena</button></div></section>
+<section class="panel inspector"><div class="sectionhead"><div><h2>Control</h2><small>Valores de la escena en edición</small></div></div><div id="inspector"></div></section></div>
+<section id="patchTab" class="panel page hidden"><div class="sectionhead"><div><h2>Patch DMX</h2><small>Direcciones, canales y conflictos por universo</small></div><div class="actions"><button id="autoPatch">Autoasignar universo</button><button id="csvPatch">Exportar CSV</button><button id="addFixturePatch" class="primary">＋ Luminaria</button></div></div><div id="patchSummary" class="metrics"></div><p class="muted">En cada equipo entra al menú de dirección DMX (suele verse como <strong>A001</strong>, <strong>d001</strong> o <strong>Addr</strong>, según la marca) y marca el número de la columna Dirección. Pon también el modo de canales que corresponde al perfil (p. ej. 7CH, 8CH).</p><div class="actions patchfilters"><label>Universo <select id="universeFilter"></select></label><span id="patchWarning"></span></div><div id="patchMap" class="patchmap"></div><div class="tablewrap"><table><thead><tr><th>Luz</th><th>Tipo / modo</th><th>Universo</th><th>Dirección</th><th>Rango</th><th>Estado</th><th></th></tr></thead><tbody id="patchRows"></tbody></table></div></section>
+<section id="scenesTab" class="panel page hidden"><div class="sectionhead"><div><h2>Escenas y cues</h2><small>Memorias completas de valores DMX y referencia física de la consola</small></div><div class="actions"><button id="prevCue">← Anterior</button><button id="nextCue">Siguiente →</button><button id="newScene" class="primary">＋ Guardar escena</button></div></div><div id="sceneList" class="scenelist"></div></section>
+<section id="setupTab" class="panel page hidden"><div class="sectionhead"><div><h2>Configuración del proyecto</h2><small>Información técnica y respaldo</small></div></div><div class="setupgrid"><label>Nombre del proyecto<input id="projectName"></label><label>Consola / modelo<input id="consoleModel" placeholder="Ej. DMX 192"></label><label>Evento o lugar<input id="venue" placeholder="Ej. Musicala · salón principal"></label><label>Fecha<input id="eventDate" type="date"></label><label>Ancho del escenario (m)<input id="stageWidth" type="number" min="1" max="100" step="0.1"></label><label>Fondo del escenario (m)<input id="stageDepth" type="number" min="1" max="100" step="0.1"></label><label class="full">Notas técnicas / conexiones / bancos de la consola<textarea id="projectNotes" rows="5"></textarea></label></div><div class="actions"><button id="duplicateProject">Duplicar proyecto</button><button id="deleteProject" class="danger">Eliminar proyecto</button><button id="exportProject">Descargar respaldo JSON</button></div><hr><p class="muted">Esta herramienta guarda datos en el navegador. Exporta respaldos para moverlos a otro dispositivo. No transmite DMX, no lee consolas físicas y no sustituye las tablas de canales del fabricante.</p></section>
+<section id="deskTab" class="panel page hidden">
+  <div class="sectionhead">
+    <div><h2>DMX-384B</h2><small>Mesa de ensayo y guía para la consola física</small></div>
+    <div class="actions"><button id="deskDemo">Abrir práctica</button><button id="deskEnable">Usar en este proyecto</button></div>
+  </div>
+  <div id="deskMode" role="status"></div>
+  <div class="desk-grid">
+    <div class="desk-card">
+      <h3>Control manual</h3>
+      <p class="muted">Los faders muestran y modifican el montaje que ves en el plano.</p>
+      <div class="actions desk-controls">
+        <label>Página SCAN<select id="deskPage"><option value="0">1–12</option><option value="12">13–24</option></select></label>
+        <label>Botón SCAN<select id="deskScan"></select></label>
+      </div>
+      <p id="deskFixture"></p>
+      <div id="deskFaders" class="desk-faders"></div>
+      <button id="deskPlot">Ver en el plano</button>
+    </div>
+    <div class="desk-card">
+      <h3>Diseñar una escena</h3>
+      <p class="muted">Prueba colores, intensidad y posiciones con el asistente del ensayo en vivo.</p>
+      <button type="button" id="deskOpenAssistant">Abrir asistente</button>
+    </div>
+    <div class="desk-card desk-wide">
+      <h3>Repetir en la consola física</h3>
+      <details open><summary>Conectar y comprobar el montaje</summary>
+        <ol>
+          <li>Conecta DMX OUT de la consola a DMX IN de la primera luz. Encadena OUT a IN en las demás y termina la línea con 120 Ω.</li>
+          <li>En cada luminaria selecciona el modo DMX de su manual. Copia su tabla de canales en Luces → Editar, en el mismo orden y con una línea por canal. Anota el modo en Modelo.</li>
+          <li>En Patch DMX puedes autoasignar un SCAN por luz. Configura la dirección inicial en cada equipo según la tabla de abajo. La dirección del SCAN n es 1 + 16 × (n − 1).</li>
+          <li>En modo manual, desactiva BLACKOUT si está encendido. Elige la página SCAN y un equipo. Comprueba primero dimmer y shutter según el manual de la luminaria. En una cabeza móvil, comprueba Pan y Tilt por separado con espacio libre y ajusta la orientación física.</li>
+        </ol>
+      </details>
+      <div id="deskPatch"></div>
+<details class="desk-learn"><summary>📘 Conceptos: qué es cada cosa</summary>
+        <dl class="desk-glossary">
+          <dt>Dirección DMX (A001, d017…)</dt><dd>El número que marcas en cada luz para decirle desde qué canal escucha a la consola. Dos luces con la misma dirección hacen lo mismo.</dd>
+          <dt>Modo de canales (6CH, 7CH, 8CH…)</dt><dd>Cuántos canales usa la luz y en qué orden (Dimmer, Rojo, Verde…). Debe coincidir con el perfil del proyecto.</dd>
+          <dt>SCAN (1–24)</dt><dd>Los botones que eligen qué luz controlas. En la DMX-384B cada SCAN tiene 16 canales: SCAN 1 = dirección 1, SCAN 2 = 17, SCAN 3 = 33… (1 + 16 × (n − 1)).</dd>
+          <dt>Fader / canal</dt><dd>Cada fader mueve un canal de la luz elegida: fader 1 = canal 1 de la luz, fader 2 = canal 2… Va de 0 a 255.</dd>
+          <dt>Dimmer</dt><dd>Intensidad general. Para bajar la luz sin cambiar el color, baja el Dimmer, no los colores.</dd>
+          <dt>Pan / Tilt</dt><dd>En la cabeza móvil: Pan gira de lado a lado, Tilt sube y baja. 128 es el centro.</dd>
+          <dt>Estrobo</dt><dd>Hace que la luz destelle. Normalmente 0–9 = fija; más alto = más rápido (revisa el manual).</dd>
+          <dt>Escena</dt><dd>Una “foto” de todos los faders de todas las luces. Se guarda en un botón SCENE 1–8.</dd>
+          <dt>Banco (BANK 1–30)</dt><dd>Un grupo de 8 escenas. Con BANK ▲▼ cambias de banco: 30 bancos × 8 = <strong>240 escenas</strong>.</dd>
+          <dt>Chase (CHASE 1–6)</dt><dd>Una lista de escenas que la consola reproduce una tras otra, en bucle. Puede tener pasos de cualquier banco. Así se hacen movimientos y efectos.</dd>
+          <dt>PROGRAM</dt><dd>Modo grabar. Mantenlo presionado para entrar y salir. Fuera de PROGRAM la consola solo reproduce.</dd>
+          <dt>MIDI/ADD</dt><dd>En PROGRAM: “guardar”. Con faders → guarda escena; dentro de un chase → añade la escena como paso.</dd>
+          <dt>AUTO/DEL</dt><dd>Fuera de PROGRAM: reproduce el chase solo. En PROGRAM: borra.</dd>
+          <dt>SPEED</dt><dd>Cuánto dura cada paso del chase.</dd>
+          <dt>FADE TIME</dt><dd>Cuánto tarda en pasar suave de una escena a la otra. 0 = cambio seco (rave); alto = transición suave.</dd>
+          <dt>TAP SYNC</dt><dd>Toca el botón al ritmo de la música y la consola ajusta SPEED a ese pulso.</dd>
+          <dt>BLACKOUT</dt><dd>Apaga toda la salida al instante. Si “no prende nada”, revisa que no esté activo.</dd>
+        </dl>
+      </details>
+      <details class="desk-learn" open><summary>🗂️ Mapa de bancos de este proyecto</summary><div id="deskBankMap"></div></details>
+      <details class="desk-learn" open><summary>🔁 Tutorial: programar un chase en la consola real</summary>
+        <div class="actions desk-controls"><label>Chase<select id="deskChase"></select></label></div>
+        <div id="deskChaseSteps"></div>
+      </details>
+      <h3>Memoria para grabar</h3>
+      <div class="actions desk-controls">
+        <label>Valores<select id="deskScene"></select></label>
+        <label>Banco<select id="deskBank"></select></label>
+        <label>Escena<select id="deskSlot"></select></label>
+        <button id="deskSave" class="primary">Guardar escena local</button>
+        <button id="deskAssign">Anotar destino</button>
+        <button id="deskPrint">Imprimir guía</button>
+      </div>
+      <div id="deskDestination" role="status"></div>
+      <ol>
+        <li>Mantén PROGRAM hasta que se encienda o parpadee su indicador. Asegúrate de que BLACKOUT permita ver la prueba.</li>
+        <li>Selecciona un solo SCAN cada vez y ajusta los faders según la tabla, incluidos los ceros. Si el visor muestra porcentajes, usa TAP SYNC / DISPLAY para consultar valores DMX.</li>
+        <li>Pulsa MIDI/ADD. Con BANK UP/DOWN elige <strong id="deskBankLabel"></strong> y pulsa <strong id="deskSlotLabel"></strong>. Los indicadores parpadean al registrar la memoria. Comprueba antes que esa posición esté disponible en la consola física.</li>
+        <li>Mantén PROGRAM para salir. Si se activa BLACKOUT, desactívalo para comprobar la escena. Vuelve al banco y pulsa la escena para comparar la salida real.</li>
+      </ol>
+      <div id="deskRecipe"></div>
+      <details><summary>Encadenar escenas en un chase</summary>
+        <ol>
+          <li>Graba primero cada posición o ambiente como una escena física.</li>
+          <li>Mantén PROGRAM y elige CHASE 1–6. Para cada paso, busca el banco, pulsa SCENE y luego MIDI/ADD.</li>
+          <li>Mantén PROGRAM para salir. Selecciona el chase, pulsa AUTO/DEL y ajusta SPEED y FADE TIME en la consola. Comprueba el recorrido y el tiempo con las luminarias montadas.</li>
+        </ol>
+      </details>
+      <p class="muted">Las tablas son para transcribir a mano. La respuesta de una luminaria depende de su modo, rangos y montaje. Consulta el <a href="https://superbright.com.mx/wp-content/uploads/2024/02/MANUAL-DMX-384-LIGHTING-CONTROLLER.pdf" target="_blank" rel="noopener">manual de referencia de la DMX-384B</a> y comprueba las etiquetas de tu unidad.</p>
+    </div>
+  </div>
+</section>
+</main>
+<dialog id="liveAssistantDialog" aria-labelledby="liveAssistantTitle"><div class="sectionhead"><h2 id="liveAssistantTitle">Asistente de escena</h2><button type="button" data-close="liveAssistantDialog" aria-label="Cerrar">✕</button></div>      <form id="deskAsk">
+        <label>Luminarias<select id="deskTarget"></select></label>
+        <label>Qué quieres conseguir<input id="deskPrompt" required placeholder="Azul al 60% con móviles al centro"></label>
+        <p class="muted">Escribe un color, un porcentaje de intensidad o una posición para los móviles. Ejemplos: cálido al 40%, móviles arriba, pan 120 y tilt 90.</p>
+        <div class="actions"><button type="submit">Preparar propuesta</button><button type="button" id="deskApply" class="primary" disabled>Aplicar al ensayo</button></div>
+      </form>
+      <div id="deskProposal" role="status"></div></dialog><dialog id="fixtureDialog"><form id="fixtureForm"><div class="sectionhead"><h2 id="fixtureTitle">Luminaria</h2><button type="button" data-close="fixtureDialog">✕</button></div><div class="formgrid"><label>Nombre<input id="fxName" required maxlength="60"></label><label>Tipo<select id="fxType"><option>PAR LED</option><option>Moving head</option><option>Barra LED</option><option>Spot</option><option>Wash</option><option>Estrobo</option><option>Otro</option></select></label><label>Modelo / modo<input id="fxModel" placeholder="Marca, modelo y modo DMX"></label><label>Perfil de ejemplo<select id="fxProfile"><option value="custom">Personalizado</option><option value="rgb">RGB 3 canales</option><option value="rgbw">RGBW 4 canales</option><option value="par7">PAR 7 canales (ejemplo)</option><option value="moving8">Moving head 8 canales (ejemplo)</option><option value="dimmer">Dimmer 1 canal</option></select></label><label>Universo<input id="fxUniverse" type="number" min="1" max="64" required></label><label>Dirección inicial<input id="fxAddress" type="number" min="1" max="512" required></label><label>Grupo<input id="fxGroup" placeholder="Frontal, contra, lateral…"></label><label>Orientación (°)<input id="fxRotation" type="number" min="0" max="359"></label><label class="full">Canales en orden (uno por línea)<textarea id="fxChannels" rows="7" required placeholder="Dimmer&#10;Rojo&#10;Verde&#10;Azul"></textarea><small>Usa nombres como Dimmer, Rojo, Verde, Azul, Blanco, Pan y Tilt para la vista aproximada. Verifica el manual real; los perfiles son ilustrativos.</small></label><details class="full motion-settings" id="fxMotion" hidden><summary>Recorrido de la cabeza móvil</summary>
+  <p class="muted">Si conoces el recorrido mecánico, cópialo del manual. Puedes invertir cada eje para ensayar con la orientación de montaje. El ajuste solo afecta a la vista previa.</p>
+  <div class="formgrid"><label>Recorrido Pan (°)<input id="fxPanRange" type="number" min="1" max="3600" step="any" placeholder="Ej. 540"></label>
+  <label>Recorrido Tilt (°)<input id="fxTiltRange" type="number" min="1" max="720" step="any" placeholder="Ej. 270"></label>
+  <label class="motion-check"><input type="checkbox" id="fxInvertPan"> Invertir Pan</label>
+  <label class="motion-check"><input type="checkbox" id="fxInvertTilt"> Invertir Tilt</label></div>
+  <small>Para movimiento de 16 bits, incluye Pan, Pan fino, Tilt y Tilt fino en el orden indicado por el fabricante.</small>
+</details></div><div class="actions end"><button type="button" data-close="fixtureDialog">Cancelar</button><button class="primary" type="submit">Guardar luminaria</button></div></form></dialog>
+<dialog id="sceneDialog"><form id="sceneForm"><div class="sectionhead"><h2 id="sceneTitle">Guardar escena</h2><button type="button" data-close="sceneDialog">✕</button></div><div class="formgrid"><label>Nombre<input id="scName" required maxlength="80" placeholder="Ej. Entrada azul"></label><label>Banco / escena de consola<input id="scBank" placeholder="Ej. Banco 2 · escena 4"></label><label>Fade (segundos)<input id="scFade" type="number" min="0" max="999" step="0.1"></label><label>Hold (segundos)<input id="scHold" type="number" min="0" max="999" step="0.1"></label><label class="full">Notas / canción / momento<textarea id="scNotes" rows="3"></textarea></label></div><p class="muted" id="sceneDialogHint"></p><div class="actions end"><button type="button" data-close="sceneDialog">Cancelar</button><button class="primary" type="submit">Guardar</button></div></form></dialog><div id="toast" role="status"></div><script src="desk.js"></script><script src="console-engine.js"></script><script src="console-surface.js"></script><script src="live-stage.js"></script><script src="live.js"></script><script src="app.js"></script></body></html>
